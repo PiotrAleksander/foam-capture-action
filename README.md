@@ -4,11 +4,14 @@
 
 # Capture knowledge into [foam knowledge base](https://foambubble.github.io/foam/)!
 
-[Foam]() is knowledge graph suit that allows you to collect, visualize and interrelate data. This action allows you to quickly capture your thoughts to an inbox to revisit them later. 
+[Foam](https://foambubble.github.io/foam/) is a knowledge graph suite that allows you to collect, visualize and interrelate data. This action allows you to quickly capture your thoughts to an inbox to revisit them later.
+
+**✨ This action only adds new entries to your inbox.md file without reformatting or modifying any other notes in your workspace.**
 
 ## Usage
 
 ### 1. Setup Action
+
 ```
 name: Manually triggered workflow
 on:
@@ -17,14 +20,14 @@ on:
       data:
         description: 'What information to put in the knowledge base.'
         required: true
-        
+
 jobs:
   store_data:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@master
     - uses: anglinb/foam-capture-action@main
-      with: 
+      with:
         capture: ${{ github.event.inputs.data }}
     - run: |
         git config --local user.email "example@gmail.com"
@@ -35,9 +38,7 @@ jobs:
 
 ### 2. Invoke Action w/ a `workflow_dispatch` event
 
-*Be sure to replace `GITHUB_TOKEN` with a [Personal Access Token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token) with the `repo` scope.*
-
-
+_Be sure to replace `GITHUB_TOKEN` with a [Personal Access Token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token) with the `repo` scope._
 
 ```
 curl \
@@ -48,7 +49,7 @@ curl \
 
 This command won't return any information but you should see the workflow kick off!
 
-*Note: You can find your workflow-id by listing workflow with this command. The id you're looking for is in key `"id"` and will be an integer.*
+_Note: You can find your workflow-id by listing workflow with this command. The id you're looking for is in key `"id"` and will be an integer._
 
 ```
 curl \
@@ -57,9 +58,8 @@ curl \
     https://api.github.com/repos/<owner>/<repository>/actions/workflows
 ```
 
-
 ### 3. (Optional) Create an iOS Shortcut
 
-I have created [a shortcut](https://www.icloud.com/shortcuts/57d2ed90c40e43a5badcc174ebfaaf1d) trigger the GitHub Action. Copy the shortcut and be sure to fill in the same values you did in the curl example. 
+I have created [a shortcut](https://www.icloud.com/shortcuts/57d2ed90c40e43a5badcc174ebfaaf1d) trigger the GitHub Action. Copy the shortcut and be sure to fill in the same values you did in the curl example.
 
 Once this shortcut is working, you should be able to go from share sheet in iOS to knowledge base! ✨
