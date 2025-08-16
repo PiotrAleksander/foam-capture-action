@@ -1,6 +1,28 @@
 import * as process from 'process'
 import * as core from '@actions/core'
-import {opinionatedBootstrap, captureToInbox} from 'foam-capture'
+import * as fs from 'fs'
+import * as path from 'path'
+
+async function lightweightCaptureToInbox(
+  workspace: string,
+  capture: string
+): Promise<void> {
+  const inboxPath: string = 'inbox.md'
+  const fullInboxPath = path.join(workspace, inboxPath)
+
+  let inboxContent: string
+  if (fs.existsSync(fullInboxPath)) {
+    // Read existing inbox
+    inboxContent = fs.readFileSync(fullInboxPath, 'utf8')
+    inboxContent += `\n- ${capture}`
+  } else {
+    // Create new inbox
+    inboxContent = `# Inbox\n\n- ${capture}`
+  }
+
+  // Write back to inbox
+  fs.writeFileSync(fullInboxPath, inboxContent, 'utf8')
+}
 
 async function run(): Promise<void> {
   try {
@@ -16,12 +38,12 @@ async function run(): Promise<void> {
       )
       return
     }
-    const foam = await opinionatedBootstrap(workspace)
-    await captureToInbox(foam, capture)
+
+    await lightweightCaptureToInbox(workspace, capture)
 
     core.setOutput('time', new Date().toTimeString())
   } catch (error) {
-    core.setFailed(error.message)
+    core.setFailed(error instanceof Error ? error.message : String(error))
   }
 }
 
